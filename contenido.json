@@ -29,8 +29,7 @@
       "minutos": 35,
       "etiqueta_caso": "caso inventado",
       "problema": [
-        "Raíces del Páramo es una cooperativa de 12 mujeres en Boyacá que produce conservas y mermeladas artesanales. Hoy venden en ferias y por WhatsApp. Reciben los pedidos en mensajes sueltos, se les pierden pedidos y no saben cuánto producir cada semana. Quieren vender a restaurantes y tiendas de Bogotá. No tienen conocimientos técnicos y casi no tienen presupuesto.",
-        "Una de ellas lo resume así: \"Necesitamos una página donde nos hagan pedidos y que nosotras sepamos qué producir\"."
+        "Raíces del Páramo es una cooperativa de 12 mujeres en Boyacá que produce conservas y mermeladas artesanales. Hoy venden en ferias y por WhatsApp. Reciben los pedidos en mensajes sueltos, se les pierden pedidos y no saben cuánto producir cada semana. Quieren vender a restaurantes y tiendas de Bogotá. No tienen conocimientos técnicos y casi no tienen presupuesto."
       ],
       "tarea": [
         "Construye una primera versión que funcione y que pruebe lo esencial. Tú decides qué incluye y qué se deja para después, y esa decisión es parte de lo que evaluamos.",
@@ -172,4 +171,3 @@
     "falta_algo": "Escribe al menos una respuesta, un enlace o carga un archivo antes de enviar."
   }
 }
-
