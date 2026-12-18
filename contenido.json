@@ -10,7 +10,9 @@
       "id": "reto1",
       "titulo": "Facilita el seguimiento a emprendedores",
       "problema": [
-        "En el Founders Hub, el equipo de Impacta acompaña a emprendedores. La información está dispersa y cuesta saber en qué etapa está cada emprendimiento y qué necesita."
+        "En el Founders Hub, cada emprendedor completa un prediagnóstico en Microsoft Forms. Un mentor consulta sus respuestas y lo atiende en una sesión de asesoría.",
+        "La información del prediagnóstico y de las sesiones queda en distintos lugares. Al equipo le cuesta reconstruir el recorrido de cada emprendedor, saber cómo va su emprendimiento y qué necesita ahora.",
+        "Cuando termina el proyecto, también es difícil retomar el contacto con cada emprendedor para saber cómo le fue y qué pasó con su emprendimiento."
       ],
       "tarea": [
         "Elige una parte del problema y construye una sola función que podamos probar de principio a fin."

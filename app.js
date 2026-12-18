@@ -1,4 +1,4 @@
-const c = await (await fetch("./contenido.json?rev=7",{cache:"no-store"})).json();
+const c = await (await fetch("./contenido.json?rev=8",{cache:"no-store"})).json();
 const main = document.querySelector("main");
 function add(parent, tag, text, cls) {
   const el = document.createElement(tag);
