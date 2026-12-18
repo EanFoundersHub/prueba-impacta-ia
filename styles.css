@@ -329,3 +329,8 @@ label:has(textarea),input,textarea{scroll-margin-top:135px}
 .panel textarea{min-height:155px}
 .panel input{min-width:0;max-width:100%}
 .respuestas>p{padding:0 clamp(14px,4vw,28px) 20px;font-size:14px;margin:0}
+dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:26px;width:min(510px,92vw)}
+dialog::backdrop{background:rgb(12 27 32 / 60%)}
+dialog h2{margin-top:0;font-size:26px}
+form>details{font-size:14px;padding:8px 0;border:0}
+@media(max-width:500px){.actions button{width:100%}}

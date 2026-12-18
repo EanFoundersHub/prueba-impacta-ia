@@ -133,11 +133,35 @@ for(const [i,r] of c.retos.entries()){
  }
 }
 const actions = add(form, "div", null, "actions");
-const send = add(actions, "button", "Enviar mi entrega");
-const copy = add(actions, "button", "Copiar mis respuestas", "secondary");
-copy.type = "button";
+const guardar = add(actions, "button", "Guardar respuestas", "secondary");
+guardar.type = "button";
+const send = add(actions, "button", "Enviar");
+send.type = "submit";
 const status = add(form, "p");
 status.setAttribute("role", "status");
+const respaldo=add(form,"details");
+add(respaldo,"summary","Copiar mis respuestas");
+const copia=add(respaldo,"textarea");
+copia.readOnly=true;
+copia.setAttribute("aria-label","Copia de mis respuestas");
+const aviso=add(document.body,"dialog");
+aviso.setAttribute("aria-labelledby","titulo-aviso");
+add(aviso,"h2","Entrega incompleta").id="titulo-aviso";
+const textoAviso=add(aviso,"p");
+const opciones=add(aviso,"div",null,"actions");
+const volver=add(opciones,"button","Volver y completar","secondary");
+const continuar=add(opciones,"button","Enviar de todos modos");
+volver.onclick=()=>aviso.close("volver");
+continuar.onclick=()=>aviso.close("enviar");
+function faltaReto(){
+  return c.retos.find(r=>
+    !c.formulario.some(f=>f.grupo===r.id&&form.elements[f.id].value.trim()) &&
+    !subidas.some(s=>s.reto===r.id&&s.upload.files.length)
+  );
+}
+function actualizarEnvio(){
+  send.textContent=faltaReto()?"Enviar":"Enviar entrega";
+}
 const values = () =>
   Object.fromEntries(
     c.formulario.map((f) => [f.id, form.elements[f.id].value]),
@@ -149,7 +173,8 @@ let timer = { inicio: null };
 function saveDraft() {
   try {
     localStorage.setItem(key, JSON.stringify({ timer, fields: values() }));
-  } catch {}
+    return true;
+  } catch {return false;}
 }
 try {
   const draft = JSON.parse(localStorage.getItem(key));
@@ -159,13 +184,35 @@ try {
     timer = draft.timer;
   }
 } catch {}
-let pendiente;
+actualizarEnvio();
+let pendiente,cola=Promise.resolve(),revision=0;
 function respaldar(){
   clearTimeout(pendiente);
-  if(!codigo||!timer.inicio||send.disabled)return;
-  fetch(api+"/api/borrador",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify(values()),keepalive:true}).catch(()=>{});
+  pendiente=null;
+  if(!codigo||!timer.inicio||send.disabled)return false;
+  const body=JSON.stringify(values());
+  cola=cola.then(async()=>{
+    const r=await fetch(api+"/api/borrador",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body,keepalive:new Blob([body]).size<60000,signal:AbortSignal.timeout(12000)});
+    return r.status===204;
+  }).catch(()=>false);
+  return cola;
 }
+guardar.onclick=async()=>{
+  const actual=revision;
+  guardar.disabled=true;
+  status.textContent="Guardando…";
+  const local=saveDraft();
+  const remoto=await respaldar();
+  guardar.disabled=false;
+  if(actual!==revision||send.disabled)return;
+  status.textContent=remoto?"Respuestas guardadas como borrador. La entrega aún no se ha enviado.":
+    local?"Borrador guardado solo en este navegador. La entrega aún no se ha enviado.":"No se pudieron guardar las respuestas.";
+  if(subidas.some(s=>s.upload.files.length))status.textContent+=" Los archivos se cargan al enviar. Si recargas la página, tendrás que seleccionarlos de nuevo.";
+};
 form.oninput = () => {
+  revision++;
+  actualizarEnvio();
+  if(respaldo.open)actualizarCopia();
   status.textContent = "";
   saveDraft();
   clearTimeout(pendiente);
@@ -195,22 +242,21 @@ async function empezar(){
 toggle.onclick=empezar;
 if(timer.inicio)void empezar();
 
-copy.onclick = async () => {
+function actualizarCopia(){
   const data = values();
-  const text = c.formulario
+  copia.value = c.formulario
     .map((f) => f.etiqueta + "\n" + data[f.id])
     .join("\n\n");
-  try {
-    await navigator.clipboard.writeText(text);
-    status.textContent = "Respuestas copiadas.";
-  } catch {
-    const area = add(form, "textarea", text);
-    area.readOnly = true;
-    area.select();
-  }
+}
+respaldo.ontoggle=async()=>{
+  if(!respaldo.open)return;
+  actualizarCopia();
+  try{await navigator.clipboard.writeText(copia.value);status.textContent="Respuestas copiadas."}
+  catch{copia.select()}
 };
 form.onsubmit = async (event) => {
   event.preventDefault();
+  if(send.disabled||aviso.open)return;
   const v = values();
   const adjuntos=subidas.flatMap(({upload,reto})=>Array.from(upload.files,file=>({file,reto})));
   if (!v.nombre.trim()) {
@@ -232,13 +278,28 @@ form.onsubmit = async (event) => {
     status.textContent = "Se excedió el límite permitido.";
     return;
   }
+  const falta=faltaReto();
+  if(falta){
+    const numero=c.retos.indexOf(falta)+1;
+    textoAviso.textContent="El reto "+numero+" no tiene respuesta, enlace ni archivo. Si continúas, tu entrega se enviará incompleta.";
+    aviso.returnValue="";
+    const decision=new Promise(resolve=>aviso.addEventListener("close",()=>resolve(aviso.returnValue),{once:true}));
+    aviso.showModal();
+    if(await decision!=="enviar"){
+      abrir(falta.id);
+      paneles.get(falta.id).panel.querySelector("input").focus();
+      return;
+    }
+  }
   const body = new FormData(form);
   
   if (timer.inicio) body.set("iniciado_en", timer.inicio);
   clearTimeout(pendiente);pendiente=null;
   send.disabled = true;
+  guardar.disabled=true;
   status.textContent = "…";
   try {
+    await cola;
     const lote=crypto.randomUUID();
     if(api&&adjuntos.length)body.set('lote',lote)
     for(const [i,{file,reto}] of adjuntos.entries()){
@@ -267,6 +328,7 @@ form.onsubmit = async (event) => {
     status.textContent = "No se pudo enviar la entrega.";
   } finally {
     send.disabled = false;
+    guardar.disabled=false;
   }
 };
 
