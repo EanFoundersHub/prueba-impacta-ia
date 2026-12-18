@@ -90,60 +90,32 @@
       "etiqueta": "Tu correo (opcional)"
     },
     {
-      "id": "a1_enlace",
-      "grupo": "reto1",
-      "tipo": "url",
-      "etiqueta": "Reto 1 · Enlace a la solución"
-    },
-    {
       "id": "a1_problema",
       "grupo": "reto1",
       "tipo": "parrafo",
-      "etiqueta": "¿Qué problema elegiste?"
+      "etiqueta": "Reto 1 · Respuesta",
+      "ayuda": "¿Qué problema elegiste y cómo funciona tu solución?"
     },
     {
-      "id": "a1_resuelve",
+      "id": "a1_enlace",
       "grupo": "reto1",
-      "tipo": "parrafo",
-      "etiqueta": "¿Cómo funciona tu solución?"
-    },
-    {
-      "id": "a2_enlace",
-      "grupo": "reto2",
       "tipo": "url",
-      "etiqueta": "Reto 2 · Enlace al MVP",
-      "ayuda": "Página publicada o demo"
-    },
-    {
-      "id": "a2_repo",
-      "grupo": "reto2",
-      "tipo": "url",
-      "etiqueta": "Enlace al repositorio",
-      "ayuda": "GitHub u otro, si lo tienes"
+      "etiqueta": "Enlace a la solución",
+      "carga": "O carga los archivos del reto 1"
     },
     {
       "id": "a2_incluyo",
       "grupo": "reto2",
       "tipo": "parrafo",
-      "etiqueta": "¿Qué incluiste en la primera versión y por qué?"
+      "etiqueta": "Reto 2 · Respuesta",
+      "ayuda": "¿Qué construiste y cómo funciona?"
     },
     {
-      "id": "a2_fuera",
+      "id": "a2_enlace",
       "grupo": "reto2",
-      "tipo": "parrafo",
-      "etiqueta": "¿Qué dejaste fuera por ahora y por qué?"
-    },
-    {
-      "id": "a2_preguntas",
-      "grupo": "reto2",
-      "tipo": "parrafo",
-      "etiqueta": "¿Qué le preguntarías a la cooperativa antes de seguir construyendo?"
-    },
-    {
-      "id": "a2_falto",
-      "grupo": "reto2",
-      "tipo": "parrafo",
-      "etiqueta": "¿Qué te faltó?"
+      "tipo": "url",
+      "etiqueta": "Enlace a la solución",
+      "carga": "O carga los archivos del reto 2"
     }
   ],
   "archivos": {

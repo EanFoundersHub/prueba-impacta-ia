@@ -1,4 +1,4 @@
-const c = await (await fetch("./contenido.json?rev=4",{cache:"no-store"})).json();
+const c = await (await fetch("./contenido.json?rev=5",{cache:"no-store"})).json();
 const main = document.querySelector("main");
 function add(parent, tag, text, cls) {
   const el = document.createElement(tag);
@@ -50,6 +50,7 @@ const lista = add(criterios, "ul");
 for (const item of c.que_vamos_a_mirar) add(lista, "li", item);
 const form = add(main, "form");
 form.method = "post";
+const a=c.archivos,subidas=[];
 for (const f of c.formulario) {
   const label = add(form, "label", f.etiqueta);
   if (f.ayuda) add(label, "small", f.ayuda);
@@ -59,27 +60,14 @@ for (const f of c.formulario) {
   if (f.obligatorio) field.setAttribute("aria-required", "true");
   field.name = f.id;
   field.maxLength = { nombre: 200, correo: 254 }[f.id] || 16000;
+  if(f.carga){
+    const label=add(form,'label',f.carga)
+    const upload=add(label,'input')
+    Object.assign(upload,{type:'file',multiple:true,accept:'image/*,video/*,.pdf,.zip'})
+    subidas.push({upload,reto:f.grupo})
+  }
 }
-const a = c.archivos;
-const files = add(
-  add(
-    form,
-    "label",
-    "Archivos · " +
-      a.maximo +
-      " × " +
-      a.mb_por_archivo +
-      " MB · " +
-      a.tipos.join(", "),
-  ),
-  "input",
-);
-Object.assign(files, {
-  type: "file",
-  multiple: true,
-  name: "archivos",
-  accept: "image/*,video/*,.pdf,.zip",
-});
+add(form,'p','Hasta '+a.maximo+' archivos en total · '+a.mb_por_archivo+' MB por archivo · '+a.tipos.join(', '))
 const actions = add(form, "div", null, "actions");
 const send = add(actions, "button", "Enviar mi entrega");
 const copy = add(actions, "button", "Copiar mis respuestas", "secondary");
@@ -160,32 +148,48 @@ copy.onclick = async () => {
 form.onsubmit = async (event) => {
   event.preventDefault();
   const v = values();
+  const adjuntos=subidas.flatMap(({upload,reto})=>Array.from(upload.files,file=>({file,reto})));
   if (!v.nombre.trim()) {
     status.textContent = c.mensajes.falta_nombre;
     form.elements.nombre.focus();
     return;
   }
   if (
-    !files.files.length &&
+    !adjuntos.length &&
     !c.formulario.some((f) => f.grupo && v[f.id].trim())
   ) {
     status.textContent = c.mensajes.falta_algo;
     return;
   }
   if (
-    files.files.length > a.maximo ||
-    [...files.files].some((f) => f.size > a.mb_por_archivo * 1024 ** 2)
+    adjuntos.length > a.maximo ||
+    adjuntos.some(({file:f}) => f.size > a.mb_por_archivo * 1024 ** 2)
   ) {
     status.textContent = "Se excedió el límite permitido.";
     return;
   }
   const body = new FormData(form);
-  if (!files.files.length) body.delete("archivos");
+  
   if (timer.inicio) body.set("iniciado_en", timer.inicio);
   clearTimeout(pendiente);pendiente=null;
   send.disabled = true;
   status.textContent = "…";
   try {
+    const lote=crypto.randomUUID();
+    if(api&&adjuntos.length)body.set('lote',lote)
+    for(const [i,{file,reto}] of adjuntos.entries()){
+      status.textContent='Cargando archivo '+(i+1)+' de '+adjuntos.length+'…'
+      if(!api){body.append('archivos',file);continue}
+      const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer())
+      const sha256=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')
+      const part=new FormData()
+      part.set('lote',lote);part.set('reto',reto);part.set('sha256',sha256);part.set('archivo',file)
+      const r=await fetch(api+'/api/archivo',{method:'POST',headers,body:part})
+      if(!r.ok){status.textContent=await r.text();return}
+      const result=await r.json()
+      if(result.sha256!==sha256||!result.ref)throw Error()
+      body.append('refs',result.ref)
+    }
     const res = await fetch(api+"/api/submissions", { method: "POST", headers, body });
     const message = await res.text();
     status.textContent = res.status === 201 ? c.mensajes.exito : message;
