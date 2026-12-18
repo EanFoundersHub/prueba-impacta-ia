@@ -93,7 +93,7 @@ const values = () =>
 
 // Borrador adaptado del formulario de participación de Swisscontact.
 const key = "impacta-prueba-v1"+(codigo||"");
-let timer = { inicio: null, desde: null, usado: 0 };
+let timer = { inicio: null };
 function saveDraft() {
   try {
     localStorage.setItem(key, JSON.stringify({ timer, fields: values() }));
@@ -121,53 +121,27 @@ form.oninput = () => {
 };
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&pendiente)respaldar()});
 const toggle = document.querySelector("#toggle");
-const display = document.querySelector("[role=timer]");
-const elapsed = () =>
-  timer.usado + (timer.desde ? Date.now() - timer.desde : 0);
-function tick() {
-  const s = Math.max(
-    0,
-    Math.ceil(c.cronometro_minutos * 60 - elapsed() / 1000),
-  );
-  display.textContent = [Math.floor(s / 60), s % 60]
-    .map((x) => String(x).padStart(2, "0"))
-    .join(":");
-  toggle.disabled = !s;
-  toggle.textContent = timer.desde
-    ? "Pausar"
-    : timer.inicio
-      ? "Reanudar"
-      : "Iniciar";
-}
 const contenido=[...main.querySelectorAll("section,form")];
 let ocupado=false;
-if(codigo)contenido.forEach(el=>el.hidden=true);
+contenido.forEach(el=>el.hidden=true);
 async function empezar(){
   if(ocupado)return;
-  ocupado=true;
+  ocupado=true;toggle.disabled=true;
   try{
+    if(codigo){
     const r=await fetch(api+"/api/inicio",{method:"POST",headers,body:"{}"});
     if(!r.ok)throw Error();
     const data=await r.json();
-    if(timer.inicio!==data.inicio)timer={inicio:data.inicio,desde:Date.now(),usado:Math.max(0,data.ahora-Date.parse(data.inicio))};
+    timer={inicio:data.inicio};
+    }else timer.inicio??=new Date().toISOString();
     contenido.forEach(el=>el.hidden=false);
-    saveDraft();tick();
+    toggle.hidden=true;
+    saveDraft();
   }catch{timer.inicio=null;toggle.textContent="Reintentar"}
-  finally{ocupado=false}
+  finally{ocupado=false;toggle.disabled=false}
 }
-if(codigo&&timer.inicio)void empezar();
-toggle.onclick = () => {
-  if(codigo&&!timer.inicio)return empezar();
-  timer.inicio ??= new Date().toISOString();
-  if (timer.desde) {
-    timer.usado = elapsed();
-    timer.desde = null;
-  } else timer.desde = Date.now();
-  saveDraft();
-  tick();
-};
-tick();
-setInterval(tick, 500);
+toggle.onclick=empezar;
+if(timer.inicio)void empezar();
 
 copy.onclick = async () => {
   const data = values();
@@ -216,7 +190,7 @@ form.onsubmit = async (event) => {
     const message = await res.text();
     status.textContent = res.status === 201 ? c.mensajes.exito : message;
     if (res.status === 201) {
-      if (timer.desde) toggle.click();
+
       try {
         localStorage.removeItem(key);
       } catch {}
