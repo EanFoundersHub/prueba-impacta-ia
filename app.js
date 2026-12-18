@@ -62,33 +62,73 @@ for (const item of c.que_vamos_a_mirar) add(lista, "li", item);
 const form = add(main, "form");
 form.method = "post";
 const a=c.archivos,subidas=[];
+// Los dos paneles permanecen en el formulario para conservar respuestas y archivos.
+const caja=add(form,"div",null,"respuestas");
+const barra=add(caja,"div",null,"pestanas");
+barra.setAttribute("role","tablist");
+barra.setAttribute("aria-label","Respuestas");
+const paneles=new Map();
+function abrir(id){
+  for(const [clave,{tab,panel}] of paneles){
+    const activo=clave===id;
+    tab.setAttribute("aria-selected",String(activo));
+    tab.tabIndex=activo?0:-1;
+    panel.hidden=!activo;
+  }
+}
+for(const [i,r] of c.retos.entries()){
+  const tab=add(barra,"button","Reto "+(i+1),"secondary");
+  tab.type="button";
+  tab.id="tab-"+r.id;
+  tab.setAttribute("role","tab");
+  const panel=add(caja,"div",null,"panel");
+  panel.id="panel-"+r.id;
+  panel.setAttribute("role","tabpanel");
+  panel.setAttribute("aria-labelledby",tab.id);
+  tab.setAttribute("aria-controls",panel.id);
+  paneles.set(r.id,{tab,panel});
+  tab.onclick=()=>abrir(r.id);
+  tab.onkeydown=e=>{
+    const n=c.retos.length;
+    const indice={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+    if(indice===undefined)return;
+    e.preventDefault();
+    const destino=c.retos[indice].id;
+    abrir(destino);
+    paneles.get(destino).tab.focus();
+  };
+}
+abrir(c.retos[0].id);
 for (const f of c.formulario) {
-  const label = add(form, "label", f.etiqueta);
+  const zona=paneles.get(f.grupo)?.panel||form;
+  const label = add(zona, "label", f.etiqueta);
   if (f.ayuda) add(label, "small", f.ayuda);
   const field = add(label, f.tipo === "parrafo" ? "textarea" : "input");
   if (field.tagName === "INPUT")
     field.type = { correo: "email", url: "url" }[f.tipo] || "text";
   if (f.obligatorio) field.setAttribute("aria-required", "true");
   field.name = f.id;
+  if(f.grupo)field.addEventListener("invalid",()=>abrir(f.grupo));
   field.maxLength = { nombre: 200, correo: 254 }[f.id] || 16000;
   if(f.carga){
-    const label=add(form,'label',f.carga)
+    const label=add(zona,'label',f.carga)
     const upload=add(label,'input')
     Object.assign(upload,{type:'file',multiple:true,accept:'image/*,video/*,.pdf,.zip'})
     subidas.push({upload,reto:f.grupo})
   }
 }
-add(form,'p','Hasta '+a.maximo+' archivos en total · '+a.mb_por_archivo+' MB por archivo · '+a.tipos.join(', '))
+add(caja,'p','Hasta '+a.maximo+' archivos en total · '+a.mb_por_archivo+' MB por archivo · '+a.tipos.join(', '))
 for(const [i,r] of c.retos.entries()){
  const section=main.querySelectorAll("section")[i]
  const button=add(section,"button","Responder Reto "+(i+1),"responder")
  button.type="button"
  const field=form.elements[c.formulario.find(f=>f.grupo===r.id&&f.tipo==="parrafo").id]
  field.id=field.name
- button.setAttribute("aria-controls",field.id)
+ button.setAttribute("aria-controls",paneles.get(r.id).panel.id)
  button.onclick=()=>{
+   abrir(r.id)
    field.focus({preventScroll:true})
-   field.parentElement.scrollIntoView({block:"start"})
+   caja.scrollIntoView({block:"start"})
  }
 }
 const actions = add(form, "div", null, "actions");

@@ -320,3 +320,12 @@ h2{font-size:clamp(25px,4vw,33px)}
 .reloj:before{content:"";position:absolute;top:2px;left:6px;height:5px;width:5px;border-left:2px solid;border-bottom:2px solid}
 section details{margin-bottom:16px}
 label:has(textarea),input,textarea{scroll-margin-top:135px}
+.respuestas{scroll-margin-top:140px;border:1px solid var(--line);border-radius:16px;margin-bottom:28px;background:var(--paper)}
+.pestanas{display:grid;grid-template-columns:1fr 1fr;border-radius:15px 15px 0 0;background:var(--soft)}
+.pestanas button{border:0;border-radius:14px 14px 0 0;color:var(--ink);font-size:17px;padding:15px 10px}
+.pestanas button[aria-selected=true]{background:#40c0c0;color:#12282b}
+.panel{padding:clamp(14px,4vw,28px) clamp(14px,4vw,28px) 0}
+.panel label:has(textarea){padding-top:0;border:0}
+.panel textarea{min-height:155px}
+.panel input{min-width:0;max-width:100%}
+.respuestas>p{padding:0 clamp(14px,4vw,28px) 20px;font-size:14px;margin:0}
