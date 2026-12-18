@@ -68,6 +68,18 @@ for (const f of c.formulario) {
   }
 }
 add(form,'p','Hasta '+a.maximo+' archivos en total · '+a.mb_por_archivo+' MB por archivo · '+a.tipos.join(', '))
+for(const [i,r] of c.retos.entries()){
+ const section=main.querySelectorAll("section")[i]
+ const button=add(section,"button","Responder Reto "+(i+1),"responder")
+ button.type="button"
+ const field=form.elements[c.formulario.find(f=>f.grupo===r.id&&f.tipo==="parrafo").id]
+ field.id=field.name
+ button.setAttribute("aria-controls",field.id)
+ button.onclick=()=>{
+   field.focus({preventScroll:true})
+   field.parentElement.scrollIntoView({block:"start"})
+ }
+}
 const actions = add(form, "div", null, "actions");
 const send = add(actions, "button", "Enviar mi entrega");
 const copy = add(actions, "button", "Copiar mis respuestas", "secondary");

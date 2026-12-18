@@ -310,3 +310,5 @@ h2{font-size:clamp(25px,4vw,33px)}
 [hidden]{display:none!important}
 @media(max-width:380px){.clock button{padding:8px 6px;font-size:13px}.bar{gap:2px}.logo{padding:6px;width:122px}}
 
+
+.responder{margin:8px 0 0}label:has(textarea){scroll-margin-top:100px;border-top:1px solid var(--line);padding-top:20px;font-size:20px}label:has(textarea) small{font-size:16px}
