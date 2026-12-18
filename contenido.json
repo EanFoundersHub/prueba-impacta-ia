@@ -1,19 +1,14 @@
 {
   "titulo": "Prueba práctica para el cargo de Desarrollo e Inteligencia Artificial",
   "etiqueta": "Impacta · Emprendimiento Sostenible · Universidad Ean",
-  "intro": "Hola. Queremos ver cómo piensas y cómo construyes. Son dos retos cortos, relacionados con el trabajo real de Impacta, y no hay una única respuesta correcta.",
+  "intro": "Queremos conocer cómo piensas y cómo abordas dos retos del trabajo real de Impacta. No hay una única respuesta correcta.",
   "chips": [
-    "1 hora en total",
-    "Reto 1 · 25 min",
-    "Reto 2 · 35 min",
     "Puedes usar IA y las herramientas que quieras"
   ],
-  "cronometro_minutos": 60,
   "retos": [
     {
       "id": "reto1",
       "titulo": "Facilita el seguimiento a emprendedores",
-      "minutos": 25,
       "problema": [
         "En el Founders Hub, el equipo de Impacta acompaña a emprendedores. La información está dispersa y cuesta saber en qué etapa está cada emprendimiento y qué necesita."
       ],
@@ -23,15 +18,13 @@
     },
     {
       "id": "reto2",
-      "titulo": "Construye el primer MVP para una cooperativa",
-      "minutos": 35,
+      "titulo": "Raíces del Páramo",
       "etiqueta_caso": "caso inventado",
       "problema": [
-        "Raíces del Páramo es una cooperativa de 12 mujeres en Boyacá que produce conservas y mermeladas artesanales. Hoy venden en ferias y por WhatsApp. Reciben los pedidos en mensajes sueltos, se les pierden pedidos y no saben cuánto producir cada semana. Quieren vender a restaurantes y tiendas de Bogotá. No tienen conocimientos técnicos y casi no tienen presupuesto."
+        "Raíces del Páramo es una cooperativa de 12 mujeres de Boyacá que produce conservas y mermeladas artesanales. Venden en ferias y por WhatsApp. Quieren llegar a restaurantes y tiendas de Bogotá y cuentan con un presupuesto limitado."
       ],
       "tarea": [
-        "Construye una primera versión que funcione y que pruebe lo esencial. Tú decides qué incluye y qué se deja para después, y esa decisión es parte de lo que evaluamos.",
-        "Piensa en quién la va a usar: una cooperativa sin experiencia técnica."
+        "¿Qué te gustaría resolver para la cooperativa y qué se te ocurre para hacerlo?"
       ],
       "productos_caso": [
         {
@@ -71,11 +64,9 @@
     }
   ],
   "que_vamos_a_mirar": [
-    "Que lo que entregas se pueda abrir y usar sin que tú lo expliques.",
-    "Que elijas lo esencial y dejes claro qué dejaste para después.",
-    "Que la solución sirva a quien la va a usar, no solo que luzca bien.",
-    "Que uses herramientas simples y fáciles de mantener. Si usas IA, que sepas explicar qué hace cada parte.",
-    "Que cuentes con claridad qué hiciste y qué te faltó. No esperamos algo terminado en una hora."
+    "Que podamos probar la función del primer reto.",
+    "Que expliques con claridad qué decidiste resolver y por qué.",
+    "Que tu propuesta tenga sentido para las personas del caso."
   ],
   "formulario": [
     {
@@ -108,14 +99,14 @@
       "grupo": "reto2",
       "tipo": "parrafo",
       "etiqueta": "Reto 2 · Respuesta",
-      "ayuda": "¿Qué construiste y cómo funciona?"
+      "ayuda": "¿Qué propones y por qué?"
     },
     {
       "id": "a2_enlace",
       "grupo": "reto2",
       "tipo": "url",
-      "etiqueta": "Enlace a la solución",
-      "carga": "O carga los archivos del reto 2"
+      "etiqueta": "Enlace (opcional)",
+      "carga": "O carga archivos del reto 2 (opcional)"
     }
   ],
   "archivos": {

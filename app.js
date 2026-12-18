@@ -1,4 +1,4 @@
-const c = await (await fetch("./contenido.json?rev=5",{cache:"no-store"})).json();
+const c = await (await fetch("./contenido.json?rev=7",{cache:"no-store"})).json();
 const main = document.querySelector("main");
 function add(parent, tag, text, cls) {
   const el = document.createElement(tag);
@@ -14,22 +14,33 @@ document.querySelector(".logo").alt="Universidad Ean · "+marca;
 add(main, "div", resto.join(" · "), "kicker");
 document.title = c.titulo;
 add(main, "h1", c.titulo);
+const saludo=add(main,"p","Hola","saludo");
 add(main, "p", c.intro, "intro");
+if(api&&codigo){
+  fetch(api+"/api/invitacion",{method:"POST",headers,body:"{}"})
+    .then(r=>r.ok?r.json():{}).then(info=>{
+      if(!info.saludo)return;
+      saludo.textContent=info.saludo;
+      const aviso=add(document.querySelector("header"),"div",null,"aviso");
+      add(aviso,"span",null,"reloj").setAttribute("aria-hidden","true");
+      add(aviso,"span",info.recordatorio);
+    }).catch(()=>{});
+}
 const chips = add(main, "div", null, "chips");
 for (const chip of c.chips) add(chips, "span", chip);
 for (const [i, r] of c.retos.entries()) {
   const section = add(main, "section");
   const head = add(section, "div", null, "meta");
-  add(head, "span", c.chips[i + 1]);
+  add(head, "span", "Reto "+(i+1));
   if (r.etiqueta_caso) add(head, "small", r.etiqueta_caso);
   add(section, "h2", r.titulo);
   for (const p of r.problema) add(section, "p", p);
   const tarea = add(section, "div", null, "tarea");
   for (const p of r.tarea) add(tarea, "p", p);
   if (!r.productos_caso) continue;
-  add(section, "h3", r.titulo_datos);
-  add(section, "p", r.nota_datos);
-  const table = add(section, "table");
+  const datos=add(section,"details"); add(datos,"summary",r.titulo_datos);
+  add(datos, "p", r.nota_datos);
+  const table = add(datos, "table");
   const tr = add(table, "tr");
   for (const k of Object.keys(r.productos_caso[0]))
     add(
@@ -41,7 +52,7 @@ for (const [i, r] of c.retos.entries()) {
     const row = add(table, "tr");
     for (const v of Object.values(producto)) add(row, "td", v);
   }
-  const lista = add(section, "ul");
+  const lista = add(datos, "ul");
   for (const p of r.pedidos_caso) add(lista, "li", p);
 }
 const criterios = add(main, "section");
