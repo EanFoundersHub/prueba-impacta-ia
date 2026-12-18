@@ -1,4 +1,4 @@
-const c = await (await fetch("./contenido.json?rev=10",{cache:"no-store"})).json();
+const c = await (await fetch("./contenido.json?rev=11",{cache:"no-store"})).json();
 const main = document.querySelector("main");
 function add(parent, tag, text, cls) {
   const el = document.createElement(tag);
@@ -62,6 +62,7 @@ for (const item of c.que_vamos_a_mirar) add(lista, "li", item);
 const form = add(main, "form");
 form.method = "post";
 const a=c.archivos,subidas=[];
+const contacto=add(form,"div",null,"contacto");
 // Los dos paneles permanecen en el formulario para conservar respuestas y archivos.
 const caja=add(form,"div",null,"respuestas");
 const barra=add(caja,"div",null,"pestanas");
@@ -100,7 +101,7 @@ for(const [i,r] of c.retos.entries()){
 }
 abrir(c.retos[0].id);
 for (const f of c.formulario) {
-  const zona=paneles.get(f.grupo)?.panel||form;
+  const zona=paneles.get(f.grupo)?.panel||contacto;
   const label = add(zona, "label", f.etiqueta);
   if (f.ayuda) add(label, "small", f.ayuda);
   const field = add(label, f.tipo === "parrafo" ? "textarea" : "input");
@@ -110,8 +111,8 @@ for (const f of c.formulario) {
   field.name = f.id;
   if(f.grupo)field.addEventListener("invalid",()=>abrir(f.grupo));
   field.maxLength = { nombre: 200, correo: 254 }[f.id] || 16000;
-  if(f.carga){
-    const label=add(zona,'label',f.carga)
+  if(f.id==="a1_enlace"||f.id==="a2_repo"){
+    const label=add(zona,'label',f.grupo==='reto1'?'O carga los archivos del reto 1':'O carga los archivos del reto 2')
     const upload=add(label,'input')
     Object.assign(upload,{type:'file',multiple:true,accept:'image/*,video/*,.pdf,.zip'})
     subidas.push({upload,reto:f.grupo})
@@ -122,7 +123,7 @@ for(const [i,r] of c.retos.entries()){
  const section=main.querySelectorAll("section")[i]
  const button=add(section,"button","Responder Reto "+(i+1),"responder")
  button.type="button"
- const field=form.elements[c.formulario.find(f=>f.grupo===r.id&&f.tipo==="parrafo").id]
+ const field=form.elements[c.formulario.find(f=>f.grupo===r.id).id]
  field.id=field.name
  button.setAttribute("aria-controls",paneles.get(r.id).panel.id)
  button.onclick=()=>{
