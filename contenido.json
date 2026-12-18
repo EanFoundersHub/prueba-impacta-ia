@@ -10,9 +10,8 @@
       "id": "reto1",
       "titulo": "Facilita el seguimiento a emprendedores",
       "problema": [
-        "En el Founders Hub, cada emprendedor completa un prediagnóstico en Microsoft Forms. Un mentor consulta sus respuestas y lo atiende en una sesión de asesoría.",
-        "La información del prediagnóstico y de las sesiones queda en distintos lugares. Al equipo le cuesta reconstruir el recorrido de cada emprendedor, saber cómo va su emprendimiento y qué necesita ahora.",
-        "Cuando termina el proyecto, también es difícil retomar el contacto con cada emprendedor para saber cómo le fue y qué pasó con su emprendimiento."
+        "El Founders Hub es el Consultorio de Emprendimiento de Impacta. Allí, cada emprendedor recibe acompañamiento durante cuatro sesiones. Antes de la primera, completa un prediagnóstico en Microsoft Forms. Un mentor consulta sus respuestas para orientar la asesoría.",
+        "El proceso es muy manual y la información queda dispersa. Al equipo le cuesta reconstruir el recorrido de cada emprendedor por el consultorio y, una vez terminadas las cuatro sesiones, hacerle seguimiento para saber cómo le fue."
       ],
       "tarea": [
         "Elige una parte del problema y construye una sola función que podamos probar de principio a fin."
