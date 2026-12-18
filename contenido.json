@@ -12,15 +12,13 @@
   "retos": [
     {
       "id": "reto1",
-      "titulo": "Imagina una solución para el acompañamiento a emprendedores",
+      "titulo": "Facilita el seguimiento a emprendedores",
       "minutos": 25,
       "problema": [
-        "Cada semana llegan emprendimientos al Founders Hub, nuestro espacio para emprendedores en etapa temprana. El equipo hace un diagnóstico inicial, los conecta con expertos y mentores en sesiones de asesoría y después les hace seguimiento.",
-        "Hoy todo se maneja a mano. La información llega en formatos distintos (formularios, correos, notas sueltas), es difícil saber en qué etapa está cada emprendimiento y qué necesita, y los aprendizajes de las sesiones quedan en notas que nadie vuelve a leer."
+        "En el Founders Hub, el equipo de Impacta acompaña a emprendedores. La información está dispersa y cuesta saber en qué etapa está cada emprendimiento y qué necesita."
       ],
       "tarea": [
-        "Elige la parte del problema que, en tu opinión, vale más la pena resolver y muéstranos cómo se vería tu solución. No tiene que funcionar por dentro, pero sí debe verse y poder recorrerse: pantallas navegables en HTML, Figma o lo que prefieras, con datos de ejemplo de dos o tres emprendimientos que tú imagines.",
-        "Piensa en algo que un equipo pequeño y sin presupuesto podría usar."
+        "Elige una parte del problema y construye una sola función que podamos probar de principio a fin."
       ]
     },
     {
@@ -95,26 +93,19 @@
       "id": "a1_enlace",
       "grupo": "reto1",
       "tipo": "url",
-      "etiqueta": "Reto 1 · Enlace al prototipo",
-      "ayuda": "Figma, página publicada, repositorio o lo que uses"
+      "etiqueta": "Reto 1 · Enlace a la solución"
     },
     {
       "id": "a1_problema",
       "grupo": "reto1",
       "tipo": "parrafo",
-      "etiqueta": "¿Qué parte del problema elegiste y por qué?"
+      "etiqueta": "¿Qué problema elegiste?"
     },
     {
       "id": "a1_resuelve",
       "grupo": "reto1",
       "tipo": "parrafo",
-      "etiqueta": "¿Qué resolvería tu solución para el equipo de Impacta?"
-    },
-    {
-      "id": "a1_falta",
-      "grupo": "reto1",
-      "tipo": "parrafo",
-      "etiqueta": "¿Qué tendrías que construir de verdad después?"
+      "etiqueta": "¿Cómo funciona tu solución?"
     },
     {
       "id": "a2_enlace",
